@@ -9,6 +9,9 @@ package muistipeli;
  */
 public class Kortti {
 
+    private final String merkki;
+    private boolean kuvaPuoliYlos;
+
     // TODO: Lisää kentät:
     // - private final String merkki: kortin näkyvä merkki, esimerkiksi "A".
     //   Asetetaan konstruktorissa, eikä se muutu sen jälkeen.
@@ -21,11 +24,18 @@ public class Kortti {
      * @param merkki näkyvä merkki, kun kortti on kuvapuoli ylöspäin
      * @throws IllegalArgumentException jos {@code merkki} on {@code null} tai tyhjä
      */
+    //KONSTRUKTORI KORTIN LUONTIIN
+
     public Kortti(String merkki) {
         // TODO: Jos merkki on null, "" tai pelkkiä välilyöntejä (isBlank()),
         // heitä IllegalArgumentException. Muuten tallenna merkki kenttään.
         // Uusi kortti on kiinni: kuvapuoliYlos jää false.
-        throw new UnsupportedOperationException("TODO");
+
+        if(merkki == null || merkki.isBlank()){
+            throw new IllegalArgumentException("Symboli puuttuu");
+        }
+        this.merkki = merkki;
+        
     }
 
     /**
@@ -34,8 +44,7 @@ public class Kortti {
      * @return konstruktorissa annettu merkki
      */
     public String haeMerkki() {
-        // TODO: Palauta kenttä merkki.
-        throw new UnsupportedOperationException("TODO");
+        return merkki;
     }
 
     /**
@@ -44,23 +53,20 @@ public class Kortti {
      * @return {@code true} jos kuvapuoli on ylöspäin
      */
     public boolean onkoKuvapuoliYlos() {
-        // TODO: Palauta kenttä kuvapuoliYlos.
-        throw new UnsupportedOperationException("TODO");
+        return kuvaPuoliYlos;
     }
 
     /**
      * Kääntää kortin kuvapuoli ylöspäin. Toinen kutsu ei muuta korttia.
      */
     public void kaannaYlos() {
-        // TODO: Aseta kuvapuoliYlos todeksi. Toinen kutsu ei vaihda tilaa takaisin.
-        throw new UnsupportedOperationException("TODO");
+        kuvaPuoliYlos = true;
     }
 
     /**
      * Kääntää kortin kuvapuoli alaspäin. Toinen kutsu ei muuta korttia.
      */
     public void kaannaAlas() {
-        // TODO: Aseta kuvapuoliYlos epätodeksi. Toinen kutsu ei vaihda tilaa takaisin.
-        throw new UnsupportedOperationException("TODO");
+        kuvaPuoliYlos = false;
     }
 }

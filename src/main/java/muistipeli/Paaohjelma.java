@@ -29,7 +29,8 @@ public class Paaohjelma {
         // TODO: Käynnistä peli laudalla new Lauta(4, 4). Lue siirrot
         // Scannerilla System.in-virrasta, tulosta System.out-virtaan ja anna
         // tauoksi Paaohjelma::nuku.
-        throw new UnsupportedOperationException("TODO");
+        
+        pelaa(new Scanner(System.in), System.out, new Lauta(4, 4), Paaohjelma::nuku);
     }
 
     /**
@@ -41,7 +42,8 @@ public class Paaohjelma {
     public static void nuku(long millisekunnit) throws InterruptedException {
         // TODO: Kutsu Thread.sleep annetulla millisekuntimäärällä.
         // Pelissä määrä on TAUKO_MILLISEKUNNIT (1000). Älä kutsu tätä luokasta Lauta.
-        throw new UnsupportedOperationException("TODO");
+        
+        Thread.sleep(1000);
     }
 
     /**
@@ -78,7 +80,44 @@ public class Paaohjelma {
         // Tulosta "Vuoroja: N" ja tyhjä rivi.
         // Kun peli on ohi, tulosta lauta ja
         // "Kaikki parit löytyivät N vuorolla."
-        throw new UnsupportedOperationException("TODO");
+        
+        tuloste.println("Muistipeli");
+        tuloste.println("Anna koordinaatit (rivi sarake) ei tarvitse välilyöntiä");
+
+        while(!lauta.onPeliOhi()){
+            tuloste.print(lauta.piirra());
+            tuloste.println();
+            if(!kaannaSeuraava(lukija, tuloste, lauta, "Ensimmäinen kortti (rivi sarake)")){
+                return;
+            }
+            tuloste.println(lauta.piirra());
+            tuloste.println();
+            if(!kaannaSeuraava(lukija, tuloste, lauta, "Toinen kortti (rivi sarake)")){
+                return;
+            }
+            tuloste.print(lauta.piirra());
+
+            //NYT VOIDAAN TYHJENTÄÄ SYÖTEPUSKURI JA OTETAAN 1000MS TAUKO
+            tuloste.flush();
+            tauko.odota(1000);
+
+            //LÖYTYIKÖ KORTIN PARI
+            boolean pari = lauta.onPari();
+            //PITÄÄ PÄÄTTÄÄ VUORO
+            lauta.paataVuoro();
+            tuloste.print(lauta.piirra());
+            if(pari) {
+                tuloste.println("Pari löytyi!");
+            } else {
+                tuloste.println("Ei paria, kortit kääntyvät takaisin.");
+            }
+            tuloste.println("Vuoroja: " + lauta.haeVuorot());
+            tuloste.println();
+
+        }
+        tuloste.print(lauta.piirra());
+        tuloste.println("Kaikki parit löytyivät " + lauta.haeVuorot() + " vuorolla.");
+
     }
 
     /**
@@ -102,9 +141,36 @@ public class Paaohjelma {
         // Jos kaannaYlos heittää IllegalArgumentException tai IllegalStateException,
         // tulosta poikkeuksen viesti, tai "Siirto ei kelpaa." jos viesti on null tai tyhjä.
         // Virheellinen rivi ei kuluta vuoroa. Kun kääntäminen onnistuu, palauta true.
-        throw new UnsupportedOperationException("TODO");
-    }
+        
+        while (true){
+            tuloste.print(kehote);
+            // TUTKITAAN TILANNE, JOLLOIN LISÄÄ KÄÄNNETTÄVÄÄ EI ENÄÄ OLE
+            if(!lukija.hasNextLine()){
+                tuloste.println();
+                tuloste.println("Syöte loppui");
+                return false;
+            }
 
+            String rivisyote = lukija.nextLine().strip();
+            if(rivisyote.isEmpty()){
+                tuloste.println("Anna rivi ja sarake, esimerkiksi 12.");
+            }
+            String[]osat = erotteleRiviJaSarake(rivisyote);
+            //JOS EI OLE KAHTA LUKUA, ANNA OHJE
+            if (osat.length != 2){
+                tuloste.println("Anna rivi ja sarake, esimerkiksi 12.");
+            }
+            try {
+                int rivi = Integer.parseInt(osat[0]) - 1;
+                int sarake = Integer.parseInt(osat[1]) - 1;
+                lauta.kaannaYlos(rivi, sarake);
+                return true;
+
+            } catch(Exception poikkeus){
+                tuloste.print("Anna rivi ja sarake kokonaislukuina.");
+            }
+        }
+    }
     /**
      * Erottelee syötteestä rivin ja sarakkeen. Välilyöntiä ei tarvita:
      * {@code "12"} tarkoittaa riviä 1 ja saraketta 2. Myös {@code "1 2"} kelpaa.
@@ -117,6 +183,14 @@ public class Paaohjelma {
         // Jos syöte on tasan kaksi merkkiä eikä siinä ole välilyöntiä, palauta
         // ensimmäinen ja toinen merkki omina osinaan. "12" antaa osat "1" ja "2".
         // Muuten palauta yksialkioinen taulukko, jotta kutsuja hylkää rivin.
-        throw new UnsupportedOperationException("TODO");
+        if(riviSyote.matches(".*\\s.*")){
+            return riviSyote.split("\\s+");
+        }
+        if(riviSyote.length() == 2){
+            return new String[] {riviSyote.substring(0, 1), riviSyote.substring(1)};
+
+        }
+        return new String[] { riviSyote };
+        }
     }
-}
+
